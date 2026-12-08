@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title> Juego de Ajedrez | GG/DEV</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <script defer src="../js/galaxy.js"></script>
+    <script defer src="../js/chess.js"></script>
+</head>
+
+<body><canvas id="stars" aria-hidden="true"></canvas>
+    <header class="header">
+        <nav class="nav wrap"><a class="brand" href="../index.html">GG<span class="accent">/</span>DEV</a><a
+                class="nav-cta" href="../index.html#proyectos">← Proyectos</a></nav>
+    </header>
+    <main class="wrap">
+        <section class="page-head">
+            <p class="eyebrow">02 / LÓGICA Y ALGORITMOS</p>
+            <h1>Juego de Ajedrez <span class="gradient"></span></h1>
+            <p class="lead">Ajedrez contra un oponente programado en JavaScript. Juegas con blancas; selecciona una
+                pieza y una casilla de destino.</p>
+        </section>
+        <div class="chess-layout">
+            <div class="board" id="board" aria-label="Tablero de ajedrez"></div>
+            <aside class="panel">
+                <p class="eyebrow">PARTIDA LOCAL</p>
+                <h3 id="status" role="status">Tu turno · blancas</h3>
+                <div class="field"><label for="difficulty">Dificultad del bot</label><select id="difficulty">
+                        <option value="1">Fácil — jugadas aleatorias</option>
+                        <option value="2" selected>Intermedio — búsqueda de 2 medias jugadas</option>
+                        <option value="3">Difícil — minimax, 3 medias jugadas</option>
+                    </select></div>
+                <div class="field"><label for="promotion">Pieza al promocionar peón</label><select id="promotion">
+                        <option value="q">Dama</option>
+                        <option value="r">Torre</option>
+                        <option value="b">Alfil</option>
+                        <option value="n">Caballo</option>
+                    </select></div>
+                <div class="actions"><button class="btn primary" id="new">Nueva partida</button><button class="btn"
+                        id="undo">Deshacer turno</button></div>
+                <h3 style="margin-top:28px">Historial</h3>
+                <div class="history" id="moves"></div>
+                <p class="small muted">Motor local sin dependencias. Incluye jaque, mate, ahogado, enroque, captura al
+                    paso y promoción; tablas automáticas por repetición triple, 50 movimientos e insuficiencia de
+                    material. No es un motor competitivo.</p>
+            </aside>
+        </div>
+        <section class="section">
+            <article class="panel">
+                <h3>Cómo funciona</h3>
+                <p>El motor genera movimientos candidatos y descarta los que dejan al propio rey en jaque. El bot fácil
+                    elige una jugada legal aleatoria. Los otros niveles emplean minimax con poda alfa-beta, evaluación
+                    de material y posición, con profundidades diferentes.</p>
+            </article>
+        </section>
+    </main>
+    <footer class="wrap footer"><a href="../index.html">← Volver al portafolio</a><span>Gabriel Gallardo · Chess
+            AI</span></footer>
+</body>
+
+</html>
